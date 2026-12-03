@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/social-preview.png" alt="Lexware Tasks: macOS widget showing open items, overdue invoices, quotations and vouchers from Lexware Office" width="100%">
+</p>
+
 <h1 align="center">Lexware Tasks for macOS</h1>
 
 <p align="center">
@@ -13,6 +17,12 @@ No Apple Developer account is needed to build and run it.
 
 > This is an independent open source project. It is not affiliated with or endorsed by Lexware.
 > Lexware is a trademark of its respective owner.
+
+## Screenshot
+
+<p>
+  <img src="docs/screenshots/widget-large.png" alt="Large widget in German: income with open items and an overdue invoice, expenses, quotations and vouchers" width="340">
+</p>
 
 ## Contents
 
