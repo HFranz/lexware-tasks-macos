@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-03
+
 ### Added
 
 - Widget showing the "Tasks" card of the Lexware Office dashboard in three
@@ -29,4 +31,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - English and German localization.
 - App icon.
 
-[Unreleased]: https://github.com/HFranz/lexware-tasks-macos/commits/main
+[Unreleased]: https://github.com/HFranz/lexware-tasks-macos/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/HFranz/lexware-tasks-macos/releases/tag/v1.0.0
