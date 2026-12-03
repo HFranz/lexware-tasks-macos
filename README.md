@@ -21,7 +21,7 @@ No Apple Developer account is needed to build and run it.
 ## Screenshot
 
 <p>
-  <img src="docs/screenshots/widget-large.png" alt="Large widget in German: income with open items and an overdue invoice, expenses, quotations and vouchers" width="340">
+  <img src="docs/screenshots/widget-large.png" alt="Large widget: income with open items and an overdue invoice, expenses, quotations and vouchers" width="340">
 </p>
 
 ## Contents
