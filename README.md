@@ -75,7 +75,9 @@ Permissions cannot be changed later; if you need different ones, create a new ke
 The key is entered in the widget itself:
 
 1. Right-click the widget → "Edit Widget".
-2. Paste the key into the "API Key" field and close the editor.
+2. Paste the key into the "API Key" field and **press Return**, then click "Done".
+   macOS only takes over the value after Return; clicking "Done" right away discards it.
+   To check, open "Edit Widget" again: the field must still contain the key.
 
 Each widget has its own configuration, so you can place several widgets for different Lexware accounts side by side.
 Please read the notes on how the key is stored under [Privacy and security](#privacy-and-security).
@@ -123,7 +125,7 @@ Everything else:
 3. Optional: change the bundle identifiers to your own namespace, e.g. `com.example.LexwareTasks` and `com.example.LexwareTasks.Widget`. The widget's identifier must start with the app's identifier.
 4. Run the **LexwareTasks** scheme (⌘R) once. Optionally test your API key there.
 5. Right-click the desktop → "Edit Widgets…" → search for "Lexware Tasks" and add it.
-6. Right-click the widget → "Edit Widget" → enter the API key.
+6. Right-click the widget → "Edit Widget" → enter the API key and press Return (see [Setting up the API key](#setting-up-the-api-key)).
 
 For permanent use, create an archive via *Product → Archive* and export it:
 
@@ -149,7 +151,9 @@ Old copies (e.g. in `~/Library/Developer/Xcode/DerivedData`) can confuse macOS a
 ## Troubleshooting
 
 - **"… requires a provisioning profile":** an entitlement that needs an account was added (e.g. keychain sharing or App Groups). The project itself only uses the App Sandbox and outgoing network access, which work without an account.
-- **"Right-click the widget…" although a key was entered:** the field may contain only spaces, or the widget was removed and added again (each new widget starts without a key).
+- **"Right-click the widget…" although a key was entered:** the key was not taken over. Enter it again and press Return before clicking "Done".
+  Also check that the field does not contain only spaces, and that the widget was not removed and added again (each new widget starts without a key).
+  A widget added before an update may still use an old configuration: run `killall NotificationCenter chronod`, then remove the widget and add it again.
 - **"The API key is invalid…":** create a new key in Lexware Office and enter it again in the widget.
 - **Logs:** Console app, filter `subsystem:io.github.hfranz.LexwareTasks` (enable debug messages). The logs contain HTTP status codes and item counts, never the API key.
 
