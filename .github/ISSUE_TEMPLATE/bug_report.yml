@@ -1,0 +1,78 @@
+name: Bug report
+description: Something does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. Please fill in as much as you can.
+        **Never post your API key or any of your accounting data.**
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Add the Large widget to the desktop
+        2. Click the refresh button
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: If a number differs from the Lexware Office dashboard, please say which one and by how much.
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: e.g. macOS 27.1
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Widget size
+      multiple: true
+      options:
+        - Small
+        - Medium
+        - Large
+        - Not related to the widget (app only)
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: System language and region
+      placeholder: e.g. German / Germany
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Shown in the app under "About Lexware Tasks".
+      placeholder: e.g. 1.0.0 (1)
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it?
+      options:
+        - Built from source with Xcode
+        - Downloaded release
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or logs
+      description: |
+        Screenshots help a lot (please blur amounts and names). Logs can be collected in the Console app
+        with the filter `subsystem:io.github.hfranz.LexwareTasks` (enable debug messages).
+        The logs contain HTTP status codes and item counts, but no API key.

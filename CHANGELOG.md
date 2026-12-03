@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Widget showing the "Tasks" card of the Lexware Office dashboard in three
+  sizes: Small (key figures), Medium (2 × 2 grid) and Large (stacked, as on
+  the dashboard).
+- Income and expenses: open items with open amount and overdue invoices.
+  Open quotations. Vouchers to review and voucher drafts.
+- Refresh button in the widget (App Intents) and automatic refresh roughly
+  every 30 minutes. The last successful state is shown with a warning when
+  a refresh fails.
+- Clicking the widget opens the Lexware Office dashboard in the browser.
+- Companion app to store the API key in the keychain, test the connection
+  and preview the widget content.
+- Throttling to stay below the API rate limit of 2 requests per second,
+  with exponential backoff on HTTP 429.
+- English and German localization.
+- App icon.
+
+[Unreleased]: https://github.com/HFranz/lexware-tasks-macos/commits/main
