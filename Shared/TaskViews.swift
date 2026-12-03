@@ -67,18 +67,39 @@ struct TaskLineView: View {
     }
 }
 
+/// Builds the URL a click opens. Only set in the widget; in the app the
+/// sections are not clickable.
+typealias TaskLinkBuilder = (TasksTarget) -> URL
+
 struct TaskSectionView: View {
     let section: TaskSection
     let style: TaskStyle
+    var link: TaskLinkBuilder? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: style.lineSpacing) {
-            Text(section.title)
-                .font(.system(size: style.titleSize, weight: .semibold))
-                .foregroundStyle(.secondary)
-            ForEach(section.lines) { TaskLineView(line: $0, style: style) }
+            linked(section.target) {
+                Text(section.title)
+                    .font(.system(size: style.titleSize, weight: .semibold))
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            ForEach(section.lines) { line in
+                linked(line.target) { TaskLineView(line: line, style: style) }
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private func linked<Content: View>(_ target: TasksTarget, @ViewBuilder _ content: () -> Content) -> some View {
+        if let link {
+            Link(destination: link(target)) {
+                content().contentShape(Rectangle())
+            }
+        } else {
+            content()
+        }
     }
 }
 
@@ -90,6 +111,7 @@ struct TaskSectionsView: View {
     let snapshot: TasksSnapshot
     let layout: Layout
     let style: TaskStyle
+    var link: TaskLinkBuilder? = nil
 
     var body: some View {
         let sections = snapshot.sections
@@ -98,18 +120,18 @@ struct TaskSectionsView: View {
             VStack(alignment: .leading, spacing: style.lineSpacing * 2) {
                 ForEach(Array(sections.enumerated()), id: \.element.id) { index, section in
                     if index > 0 { Divider() }
-                    TaskSectionView(section: section, style: style)
+                    TaskSectionView(section: section, style: style, link: link)
                 }
             }
         case .grid:
             Grid(alignment: .topLeading, horizontalSpacing: 14, verticalSpacing: style.lineSpacing * 2) {
                 GridRow {
-                    TaskSectionView(section: sections[0], style: style)
-                    TaskSectionView(section: sections[1], style: style)
+                    TaskSectionView(section: sections[0], style: style, link: link)
+                    TaskSectionView(section: sections[1], style: style, link: link)
                 }
                 GridRow {
-                    TaskSectionView(section: sections[2], style: style)
-                    TaskSectionView(section: sections[3], style: style)
+                    TaskSectionView(section: sections[2], style: style, link: link)
+                    TaskSectionView(section: sections[3], style: style, link: link)
                 }
             }
         }

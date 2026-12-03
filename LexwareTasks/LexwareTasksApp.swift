@@ -19,8 +19,8 @@
 //
 //  LexwareTasksApp.swift
 //  Container app. Required so that macOS registers the widget. Used to
-//  test an API key and preview the widget content, and to open the Lexware
-//  Office dashboard when the widget is clicked (URL scheme lexwaretasks://).
+//  test an API key and preview the widget content, and to open the matching
+//  Lexware Office page when the widget is clicked (URL scheme lexwaretasks://).
 //
 
 import AppKit
@@ -51,11 +51,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    /// Widget click: open the dashboard in the browser. If the app was
-    /// launched only for this, quit again right away.
+    /// Widget click: open the matching Lexware Office page in the browser.
+    /// If the app was launched only for this, quit again right away.
     func application(_ application: NSApplication, open urls: [URL]) {
-        guard urls.contains(where: { $0.scheme == TasksLinks.urlScheme }) else { return }
-        NSWorkspace.shared.open(TasksLinks.dashboard)
+        guard let url = urls.first(where: { $0.scheme == TasksLinks.urlScheme }) else { return }
+        NSWorkspace.shared.open(TasksLinks.target(from: url).url)
         if !isDefaultLaunch {
             NSApp.terminate(nil)
         }

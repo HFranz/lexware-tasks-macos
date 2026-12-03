@@ -114,11 +114,15 @@ struct TaskLine: Identifiable {
     let text: String
     var amount: String? = nil
     var style: Style = .normal
+    /// Lexware Office page opened when the line is clicked in the widget
+    var target: TasksTarget = .dashboard
 }
 
 struct TaskSection: Identifiable {
     let id: String
     let title: String
+    /// Page opened when the section title is clicked in the widget
+    let target: TasksTarget
     let lines: [TaskLine]
 }
 
@@ -126,64 +130,100 @@ extension TasksSnapshot {
     /// Income, Expenses, Quotations, Vouchers (in the order of the Lexware dashboard).
     var sections: [TaskSection] {
         [
-            TaskSection(id: "income", title: String(localized: "Income"),
-                        lines: Self.openItemLines(income, id: "income")),
-            TaskSection(id: "expenses", title: String(localized: "Expenses"),
-                        lines: Self.openItemLines(expenses, id: "expenses")),
-            TaskSection(id: "quotations", title: String(localized: "Quotations"),
+            TaskSection(id: "income", title: String(localized: "Income"), target: .income,
+                        lines: Self.openItemLines(income, id: "income", target: .income)),
+            TaskSection(id: "expenses", title: String(localized: "Expenses"), target: .expenses,
+                        lines: Self.openItemLines(expenses, id: "expenses", target: .expenses)),
+            TaskSection(id: "quotations", title: String(localized: "Quotations"), target: .quotations,
                         lines: quotationLines),
-            TaskSection(id: "vouchers", title: String(localized: "Vouchers"),
+            TaskSection(id: "vouchers", title: String(localized: "Vouchers"), target: .vouchers,
                         lines: voucherLines),
         ]
     }
 
-    private static func openItemLines(_ summary: OpenItemsSummary, id: String) -> [TaskLine] {
+    private static func openItemLines(_ summary: OpenItemsSummary, id: String, target: TasksTarget) -> [TaskLine] {
         guard summary.count > 0 else {
-            return [TaskLine(id: "\(id).none", text: String(localized: "No open items"), style: .done)]
+            return [TaskLine(id: "\(id).none", text: String(localized: "No open items"), style: .done, target: target)]
         }
         var lines = [TaskLine(id: "\(id).open",
                               text: String(localized: "\(summary.count) open items"),
-                              amount: summary.openAmount.currencyString)]
+                              amount: summary.openAmount.currencyString,
+                              target: target)]
         if summary.overdueCount > 0 {
             lines.append(TaskLine(id: "\(id).overdue",
                                   text: String(localized: "\(summary.overdueCount) overdue invoices"),
-                                  style: .attention))
+                                  style: .attention,
+                                  target: target))
         }
         return lines
     }
 
     private var quotationLines: [TaskLine] {
         guard openQuotations > 0 else {
-            return [TaskLine(id: "quotations.none", text: String(localized: "No open quotations"), style: .done)]
+            return [TaskLine(id: "quotations.none", text: String(localized: "No open quotations"), style: .done, target: .quotations)]
         }
-        return [TaskLine(id: "quotations.open", text: String(localized: "\(openQuotations) open quotations"))]
+        return [TaskLine(id: "quotations.open", text: String(localized: "\(openQuotations) open quotations"), target: .quotations)]
     }
 
     private var voucherLines: [TaskLine] {
         var lines: [TaskLine] = []
         if vouchersToReview > 0 {
-            lines.append(TaskLine(id: "vouchers.review", text: String(localized: "\(vouchersToReview) vouchers to review")))
+            lines.append(TaskLine(id: "vouchers.review", text: String(localized: "\(vouchersToReview) vouchers to review"), target: .vouchersToReview))
         }
         if voucherDrafts > 0 {
-            lines.append(TaskLine(id: "vouchers.drafts", text: String(localized: "\(voucherDrafts) voucher drafts")))
+            lines.append(TaskLine(id: "vouchers.drafts", text: String(localized: "\(voucherDrafts) voucher drafts"), target: .voucherDrafts))
         }
         return lines.isEmpty
-            ? [TaskLine(id: "vouchers.none", text: String(localized: "Nothing to review"), style: .done)]
+            ? [TaskLine(id: "vouchers.none", text: String(localized: "Nothing to review"), style: .done, target: .vouchers)]
             : lines
     }
 }
 
 // MARK: - Links
 
-enum TasksLinks {
-    /// Lexware Office dashboard, opened in the browser.
-    static let dashboard = URL(string: "https://app.lexware.de/dashboard/")!
+/// Lexware Office pages that can be opened from the widget.
+/// The widget only passes the raw value (lexwaretasks://<target>); the app
+/// maps it to a fixed URL, so the URL scheme cannot open arbitrary addresses.
+enum TasksTarget: String, CaseIterable {
+    case dashboard
+    case income
+    case expenses
+    case quotations
+    case vouchers
+    case vouchersToReview
+    case voucherDrafts
 
+    var url: URL {
+        switch self {
+        case .dashboard:
+            return URL(string: "https://app.lexware.de/dashboard/")!
+        case .income:
+            return URL(string: "https://app.lexware.de/dashboard-detail#!/openItems?contactType=customer")!
+        case .expenses:
+            return URL(string: "https://app.lexware.de/dashboard-detail#!/openItems?contactType=vendor")!
+        case .quotations, .vouchers, .vouchersToReview:
+            // No dedicated page known yet
+            return URL(string: "https://app.lexware.de/dashboard/")!
+        case .voucherDrafts:
+            return URL(string: "https://app.lexware.de/vouchers#!/VoucherList/?filter=draft")!
+        }
+    }
+}
+
+enum TasksLinks {
     /// Custom URL scheme of the app (see LexwareTasks/Info.plist).
     /// A widget click always launches the containing app; the app then opens
-    /// the dashboard in the browser.
+    /// the page in the browser.
     static let urlScheme = "lexwaretasks"
-    static let widgetClick = URL(string: "\(urlScheme)://dashboard")!
+
+    static func widgetURL(for target: TasksTarget) -> URL {
+        URL(string: "\(urlScheme)://\(target.rawValue)")!
+    }
+
+    /// lexwaretasks://<target> → target; unknown values fall back to the dashboard
+    static func target(from url: URL) -> TasksTarget {
+        TasksTarget(rawValue: url.host ?? "") ?? .dashboard
+    }
 }
 
 // MARK: - Formatting

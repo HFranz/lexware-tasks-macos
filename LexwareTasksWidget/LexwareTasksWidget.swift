@@ -168,9 +168,10 @@ struct LexwareTasksWidgetView: View {
                 .invalidatableContent()
         }
         .containerBackground(.fill.tertiary, for: .widget)
-        // Clicking outside the refresh button launches the app via the URL
-        // scheme; the app opens the dashboard in the browser
-        .widgetURL(TasksLinks.widgetClick)
+        // Clicks launch the app via the URL scheme; the app opens the page in
+        // the browser. Medium and Large: each section and line opens its own
+        // page (Link). Everything else, and the whole Small widget: dashboard.
+        .widgetURL(TasksLinks.widgetURL(for: .dashboard))
     }
 
     @ViewBuilder
@@ -186,9 +187,11 @@ struct LexwareTasksWidgetView: View {
                 case .systemSmall:
                     SmallSummary(snapshot: snapshot)
                 case .systemMedium:
-                    TaskSectionsView(snapshot: snapshot, layout: .grid, style: .compact)
+                    TaskSectionsView(snapshot: snapshot, layout: .grid, style: .compact,
+                                     link: TasksLinks.widgetURL(for:))
                 default:
-                    TaskSectionsView(snapshot: snapshot, layout: .column, style: .regular)
+                    TaskSectionsView(snapshot: snapshot, layout: .column, style: .regular,
+                                     link: TasksLinks.widgetURL(for:))
                 }
                 Spacer(minLength: 0)
                 Footer(fetchedAt: snapshot.fetchedAt, warning: warning)

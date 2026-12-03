@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Medium and Large widget: clicking an area opens the matching Lexware Office
+  page (open items of customers or vendors, voucher drafts) instead of the
+  dashboard.
+
 ### Fixed
 
 - Clicking the widget now opens the Lexware Office dashboard in the browser.

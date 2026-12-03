@@ -68,8 +68,17 @@ Notes:
 | Large  | The four areas stacked with dividers, as on the Lexware dashboard |
 
 The widget refreshes roughly every 30 minutes (macOS decides the exact time) or immediately via the ↻ button in its header.
-Clicking the widget outside the button opens the Lexware Office dashboard in the browser.
-On macOS a widget click always launches the widget's own app, so this goes through the app: it receives `lexwaretasks://dashboard`, opens the dashboard and quits again without showing its window (if it was not already open).
+Clicking the widget opens Lexware Office in the browser. In the Medium and Large widget, each area opens its own page:
+
+| Click on                  | Opens                                   |
+|---------------------------|-----------------------------------------|
+| Income                    | Open items of customers                 |
+| Expenses                  | Open items of vendors                   |
+| Voucher drafts            | Voucher list filtered to drafts         |
+| Anything else, Small widget | Dashboard                             |
+
+On macOS a widget click always launches the widget's own app, so this goes through the app: it receives `lexwaretasks://<target>` (e.g. `lexwaretasks://income`), opens the matching page and quits again without showing its window (if it was not already open).
+The app maps each target to a fixed address (`TasksTarget` in `TasksModel.swift`), so the URL scheme cannot be used to open arbitrary addresses.
 If a refresh fails (offline, API error), the widget keeps showing the last successful state with a warning symbol and its time.
 
 ## Setting up the API key
