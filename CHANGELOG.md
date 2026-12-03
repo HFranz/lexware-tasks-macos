@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+
 ### Added
 
 - Medium and Large widget: clicking an area opens the matching Lexware Office
@@ -43,5 +45,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - English and German localization.
 - App icon.
 
-[Unreleased]: https://github.com/HFranz/lexware-tasks-macos/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/HFranz/lexware-tasks-macos/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/HFranz/lexware-tasks-macos/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/HFranz/lexware-tasks-macos/releases/tag/v1.0.0
