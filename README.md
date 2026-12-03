@@ -63,7 +63,14 @@ If a refresh fails (offline, API error), the widget keeps showing the last succe
 
 ## Setting up the API key
 
-You create the API key in Lexware Office in the Public API section of the add-ons/extensions.
+You create the API key in Lexware Office in the Public API section of the add-ons/extensions (Lexware Office XL or higher).
+
+Choose **individual permissions** and enable only:
+
+- **Belegliste filtern und abrufen** (filter and retrieve the voucher list)
+
+The widget uses no other endpoint, so the key cannot read contacts, download documents or change anything in Lexware Office.
+Permissions cannot be changed later; if you need different ones, create a new key and delete the old one.
 
 The key is entered in the widget itself:
 
