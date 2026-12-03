@@ -173,6 +173,19 @@ extension TasksSnapshot {
     }
 }
 
+// MARK: - Links
+
+enum TasksLinks {
+    /// Lexware Office dashboard, opened in the browser.
+    static let dashboard = URL(string: "https://app.lexware.de/dashboard/")!
+
+    /// Custom URL scheme of the app (see LexwareTasks/Info.plist).
+    /// A widget click always launches the containing app; the app then opens
+    /// the dashboard in the browser.
+    static let urlScheme = "lexwaretasks"
+    static let widgetClick = URL(string: "\(urlScheme)://dashboard")!
+}
+
 // MARK: - Formatting
 
 extension Decimal {

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Clicking the widget now opens the Lexware Office dashboard in the browser.
+  The click goes through the app (URL scheme `lexwaretasks://`), because
+  macOS always passes widget clicks to the containing app.
+
 ## [1.0.0] - 2026-12-03
 
 ### Added

@@ -34,9 +34,6 @@ import WidgetKit
 /// Log output in the Console app: filter by "Subsystem: io.github.hfranz.LexwareTasks"
 let widgetLog = Logger(subsystem: "io.github.hfranz.LexwareTasks", category: "Widget")
 
-/// Opened when the widget is clicked outside the refresh button.
-private let dashboardURL = URL(string: "https://app.lexware.de/dashboard/")!
-
 // MARK: - Configuration
 
 /// Shown when the user edits the widget. macOS stores the values together
@@ -171,8 +168,9 @@ struct LexwareTasksWidgetView: View {
                 .invalidatableContent()
         }
         .containerBackground(.fill.tertiary, for: .widget)
-        // Clicking outside the refresh button opens the dashboard in the browser
-        .widgetURL(dashboardURL)
+        // Clicking outside the refresh button launches the app via the URL
+        // scheme; the app opens the dashboard in the browser
+        .widgetURL(TasksLinks.widgetClick)
     }
 
     @ViewBuilder

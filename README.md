@@ -28,7 +28,7 @@ No Apple Developer account is needed to build and run it.
 
 ```
 LexwareTasks.xcodeproj
-LexwareTasks/                   Container app (connection test, preview, app icon)
+LexwareTasks/                   Container app (connection test, preview, app icon, URL scheme lexwaretasks://)
 Shared/                         Included in both targets
   LexwareAPI.swift              Client for the voucherlist endpoint, throttling, retries
   TasksModel.swift              Snapshot, loading, sections and lines
@@ -69,6 +69,7 @@ Notes:
 
 The widget refreshes roughly every 30 minutes (macOS decides the exact time) or immediately via the ↻ button in its header.
 Clicking the widget outside the button opens the Lexware Office dashboard in the browser.
+On macOS a widget click always launches the widget's own app, so this goes through the app: it receives `lexwaretasks://dashboard`, opens the dashboard and quits again without showing its window (if it was not already open).
 If a refresh fails (offline, API error), the widget keeps showing the last successful state with a warning symbol and its time.
 
 ## Setting up the API key

@@ -19,7 +19,8 @@
 //
 //  LexwareTasksApp.swift
 //  Container app. Required so that macOS registers the widget. Used to
-//  test an API key and preview the widget content.
+//  test an API key and preview the widget content, and to open the Lexware
+//  Office dashboard when the widget is clicked (URL scheme lexwaretasks://).
 //
 
 import AppKit
@@ -38,8 +39,35 @@ struct LexwareTasksApp: App {
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    /// false when macOS launched the app only to handle a URL (widget click)
+    private var isDefaultLaunch = true
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        isDefaultLaunch = (notification.userInfo?[NSApplication.launchIsDefaultUserInfoKey] as? Bool) ?? true
+        if !isDefaultLaunch {
+            // Launched by a widget click: do not show the window
+            hideWindows()
+            DispatchQueue.main.async { self.hideWindows() }
+        }
+    }
+
+    /// Widget click: open the dashboard in the browser. If the app was
+    /// launched only for this, quit again right away.
+    func application(_ application: NSApplication, open urls: [URL]) {
+        guard urls.contains(where: { $0.scheme == TasksLinks.urlScheme }) else { return }
+        NSWorkspace.shared.open(TasksLinks.dashboard)
+        if !isDefaultLaunch {
+            NSApp.terminate(nil)
+        }
+    }
+
     /// Closing the window quits the app; the widget keeps running on its own.
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         true
+    }
+
+    /// orderOut instead of close, so the app does not quit before the URL arrives
+    private func hideWindows() {
+        NSApp.windows.forEach { $0.orderOut(nil) }
     }
 }
