@@ -19,7 +19,7 @@
 //
 //  LexwareTasksApp.swift
 //  Container app. Required so that macOS registers the widget. Used to
-//  store the API key and to test the connection.
+//  test an API key and preview the widget content.
 //
 
 import AppKit

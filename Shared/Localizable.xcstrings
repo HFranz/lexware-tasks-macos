@@ -201,12 +201,12 @@
         }
       }
     },
-    "Add your API key in the Lexware Tasks app.": {
+    "API Key": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "API-Schlüssel in der App „Lexware-Aufgaben“ hinterlegen."
+            "value": "API-Schlüssel"
           }
         }
       }
@@ -237,16 +237,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verbindung erfolgreich."
-          }
-        }
-      }
-    },
-    "Enter your Lexware Office Public API key. It is stored in your keychain and shared only with the widget.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gib deinen Public-API-Schlüssel aus Lexware Office ein. Er wird in deinem Schlüsselbund gespeichert und nur mit dem Widget geteilt."
           }
         }
       }
@@ -291,36 +281,6 @@
         }
       }
     },
-    "Key removed.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schlüssel entfernt."
-          }
-        }
-      }
-    },
-    "Key saved.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schlüssel gespeichert."
-          }
-        }
-      }
-    },
-    "Key stored (enter a new one to replace it)": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schlüssel gespeichert (zum Ersetzen neuen eingeben)"
-          }
-        }
-      }
-    },
     "Lexware API error (HTTP %lld).": {
       "localizations": {
         "de": {
@@ -357,16 +317,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lizenz"
-          }
-        }
-      }
-    },
-    "No API key stored.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kein API-Schlüssel hinterlegt."
           }
         }
       }
@@ -501,22 +451,12 @@
         }
       }
     },
-    "Remove Key": {
+    "Right-click the widget, choose “Edit Widget” and enter your API key.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schlüssel entfernen"
-          }
-        }
-      }
-    },
-    "Save": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sichern"
+            "value": "Rechtsklick auf das Widget, „Widget bearbeiten“ wählen und den API-Schlüssel eingeben."
           }
         }
       }
@@ -537,6 +477,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verbindung testen"
+          }
+        }
+      }
+    },
+    "The API key is entered in the widget itself: right-click the widget, choose “Edit Widget” and fill in “API Key”. Here you can test a key before that. It is not stored by the app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der API-Schlüssel wird direkt im Widget eingetragen: Rechtsklick auf das Widget, „Widget bearbeiten“ wählen und „API-Schlüssel“ ausfüllen. Hier kannst du einen Schlüssel vorher testen. Die App speichert ihn nicht."
           }
         }
       }
@@ -567,6 +517,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Belege"
+          }
+        }
+      }
+    },
+    "Your Lexware Office Public API key.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Public-API-Schlüssel aus Lexware Office."
           }
         }
       }

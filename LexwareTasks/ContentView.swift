@@ -18,15 +18,14 @@
 //  SPDX-License-Identifier: GPL-3.0-or-later
 //
 //  ContentView.swift
-//  API key settings, connection test and a preview of the widget content.
+//  Connection test for an API key and a preview of the widget content.
+//  The key is not stored; it is configured in the widget itself.
 //
 
 import SwiftUI
-import WidgetKit
 
 struct ContentView: View {
     @State private var apiKey = ""
-    @State private var hasStoredKey = KeychainStore.read() != nil
     @State private var isTesting = false
     @State private var snapshot: TasksSnapshot?
     @State private var message: String?
@@ -34,34 +33,21 @@ struct ContentView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Enter your Lexware Office Public API key. It is stored in your keychain and shared only with the widget.")
+            Text("The API key is entered in the widget itself: right-click the widget, choose “Edit Widget” and fill in “API Key”. Here you can test a key before that. It is not stored by the app.")
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
-            SecureField(
-                hasStoredKey ? String(localized: "Key stored (enter a new one to replace it)") : String(localized: "API key"),
-                text: $apiKey
-            )
-            .textFieldStyle(.roundedBorder)
-            .onSubmit(save)
-
             HStack(spacing: 8) {
-                Button("Save", action: save)
-                    .keyboardShortcut(.defaultAction)
-                    .disabled(trimmedKey.isEmpty)
+                SecureField(String(localized: "API key"), text: $apiKey)
+                    .textFieldStyle(.roundedBorder)
+                    .onSubmit { Task { await test() } }
 
                 Button("Test Connection") { Task { await test() } }
-                    .keyboardShortcut("t", modifiers: .command)
-                    .disabled(isTesting || (!hasStoredKey && trimmedKey.isEmpty))
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(isTesting || trimmedKey.isEmpty)
 
                 if isTesting {
                     ProgressView().controlSize(.small)
-                }
-
-                Spacer()
-
-                if hasStoredKey {
-                    Button("Remove Key", role: .destructive, action: remove)
                 }
             }
 
@@ -106,37 +92,14 @@ struct ContentView: View {
         apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    private func save() {
-        guard !trimmedKey.isEmpty else { return }
-        do {
-            try KeychainStore.save(trimmedKey)
-            apiKey = ""
-            hasStoredKey = true
-            show(String(localized: "Key saved."), error: false)
-            WidgetCenter.shared.reloadAllTimelines()
-        } catch {
-            show(error.localizedDescription, error: true)
-        }
-    }
-
-    private func remove() {
-        KeychainStore.delete()
-        hasStoredKey = false
-        snapshot = nil
-        show(String(localized: "Key removed."), error: false)
-        WidgetCenter.shared.reloadAllTimelines()
-    }
-
-    /// Uses the entered key if there is one, otherwise the stored key.
+    /// Loads the same data as the widget with the entered key. The key only
+    /// lives in this view's state and is gone when the window is closed.
     private func test() async {
-        guard let key = trimmedKey.isEmpty ? KeychainStore.read() : trimmedKey else {
-            show(LexwareAPIError.missingAPIKey.localizedDescription, error: true)
-            return
-        }
+        guard !trimmedKey.isEmpty, !isTesting else { return }
         isTesting = true
         defer { isTesting = false }
         do {
-            snapshot = try await TasksLoader.load(apiKey: key)
+            snapshot = try await TasksLoader.load(apiKey: trimmedKey)
             show(String(localized: "Connection successful."), error: false)
         } catch {
             snapshot = nil

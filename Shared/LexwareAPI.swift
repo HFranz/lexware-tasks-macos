@@ -51,7 +51,6 @@ struct VoucherListItem: Decodable {
 // MARK: - Errors
 
 enum LexwareAPIError: LocalizedError {
-    case missingAPIKey
     case unauthorized
     case rateLimited
     case http(Int)
@@ -59,8 +58,6 @@ enum LexwareAPIError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .missingAPIKey:
-            return String(localized: "No API key stored.")
         case .unauthorized:
             return String(localized: "The API key is invalid or lacks permission.")
         case .rateLimited:

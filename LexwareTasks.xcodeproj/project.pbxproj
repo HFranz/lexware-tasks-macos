@@ -10,20 +10,18 @@
 		AF3000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000002 /* ContentView.swift */; };
 		AF3000000000000000000003 /* LexwareAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000004 /* LexwareAPI.swift */; };
 		AF3000000000000000000004 /* TasksModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000005 /* TasksModel.swift */; };
-		AF3000000000000000000005 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000006 /* KeychainStore.swift */; };
-		AF3000000000000000000006 /* TaskViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000007 /* TaskViews.swift */; };
-		AF3000000000000000000007 /* LexwareTasksWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000008 /* LexwareTasksWidgetBundle.swift */; };
-		AF3000000000000000000008 /* LexwareTasksWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000009 /* LexwareTasksWidget.swift */; };
-		AF3000000000000000000009 /* LexwareAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000004 /* LexwareAPI.swift */; };
-		AF300000000000000000000A /* TasksModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000005 /* TasksModel.swift */; };
-		AF300000000000000000000B /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000006 /* KeychainStore.swift */; };
-		AF300000000000000000000C /* TaskViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000007 /* TaskViews.swift */; };
-		AF300000000000000000000D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AF100000000000000000000D /* Assets.xcassets */; };
-		AF300000000000000000000E /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AF100000000000000000000C /* InfoPlist.xcstrings */; };
-		AF300000000000000000000F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AF100000000000000000000E /* Localizable.xcstrings */; };
-		AF3000000000000000000010 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AF100000000000000000000D /* Assets.xcassets */; };
-		AF3000000000000000000011 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AF100000000000000000000E /* Localizable.xcstrings */; };
-		AF3000000000000000000012 /* LexwareTasksWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000021 /* LexwareTasksWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AF3000000000000000000005 /* TaskViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000006 /* TaskViews.swift */; };
+		AF3000000000000000000006 /* LexwareTasksWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000007 /* LexwareTasksWidgetBundle.swift */; };
+		AF3000000000000000000007 /* LexwareTasksWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000008 /* LexwareTasksWidget.swift */; };
+		AF3000000000000000000008 /* LexwareAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000004 /* LexwareAPI.swift */; };
+		AF3000000000000000000009 /* TasksModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000005 /* TasksModel.swift */; };
+		AF300000000000000000000A /* TaskViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000006 /* TaskViews.swift */; };
+		AF300000000000000000000B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AF100000000000000000000C /* Assets.xcassets */; };
+		AF300000000000000000000C /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AF100000000000000000000B /* InfoPlist.xcstrings */; };
+		AF300000000000000000000D /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AF100000000000000000000D /* Localizable.xcstrings */; };
+		AF300000000000000000000E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AF100000000000000000000C /* Assets.xcassets */; };
+		AF300000000000000000000F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AF100000000000000000000D /* Localizable.xcstrings */; };
+		AF3000000000000000000010 /* LexwareTasksWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AF1000000000000000000021 /* LexwareTasksWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -43,7 +41,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				AF3000000000000000000012 /* LexwareTasksWidgetExtension.appex in Embed Foundation Extensions */,
+				AF3000000000000000000010 /* LexwareTasksWidgetExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -56,15 +54,14 @@
 		AF1000000000000000000003 /* LexwareTasks.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LexwareTasks.entitlements; sourceTree = "<group>"; };
 		AF1000000000000000000004 /* LexwareAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexwareAPI.swift; sourceTree = "<group>"; };
 		AF1000000000000000000005 /* TasksModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasksModel.swift; sourceTree = "<group>"; };
-		AF1000000000000000000006 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
-		AF1000000000000000000007 /* TaskViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskViews.swift; sourceTree = "<group>"; };
-		AF1000000000000000000008 /* LexwareTasksWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexwareTasksWidgetBundle.swift; sourceTree = "<group>"; };
-		AF1000000000000000000009 /* LexwareTasksWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexwareTasksWidget.swift; sourceTree = "<group>"; };
-		AF100000000000000000000A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		AF100000000000000000000B /* LexwareTasksWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LexwareTasksWidgetExtension.entitlements; sourceTree = "<group>"; };
-		AF100000000000000000000C /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
-		AF100000000000000000000D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		AF100000000000000000000E /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		AF1000000000000000000006 /* TaskViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskViews.swift; sourceTree = "<group>"; };
+		AF1000000000000000000007 /* LexwareTasksWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexwareTasksWidgetBundle.swift; sourceTree = "<group>"; };
+		AF1000000000000000000008 /* LexwareTasksWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexwareTasksWidget.swift; sourceTree = "<group>"; };
+		AF1000000000000000000009 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AF100000000000000000000A /* LexwareTasksWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LexwareTasksWidgetExtension.entitlements; sourceTree = "<group>"; };
+		AF100000000000000000000B /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		AF100000000000000000000C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AF100000000000000000000D /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		AF1000000000000000000020 /* LexwareTasks.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LexwareTasks.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AF1000000000000000000021 /* LexwareTasksWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LexwareTasksWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -105,8 +102,8 @@
 				AF1000000000000000000001 /* LexwareTasksApp.swift */,
 				AF1000000000000000000002 /* ContentView.swift */,
 				AF1000000000000000000003 /* LexwareTasks.entitlements */,
-				AF100000000000000000000C /* InfoPlist.xcstrings */,
-				AF100000000000000000000D /* Assets.xcassets */,
+				AF100000000000000000000B /* InfoPlist.xcstrings */,
+				AF100000000000000000000C /* Assets.xcassets */,
 			);
 			path = LexwareTasks;
 			sourceTree = "<group>";
@@ -116,9 +113,8 @@
 			children = (
 				AF1000000000000000000004 /* LexwareAPI.swift */,
 				AF1000000000000000000005 /* TasksModel.swift */,
-				AF1000000000000000000006 /* KeychainStore.swift */,
-				AF1000000000000000000007 /* TaskViews.swift */,
-				AF100000000000000000000E /* Localizable.xcstrings */,
+				AF1000000000000000000006 /* TaskViews.swift */,
+				AF100000000000000000000D /* Localizable.xcstrings */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -126,10 +122,10 @@
 		AF2000000000000000000004 /* LexwareTasksWidget */ = {
 			isa = PBXGroup;
 			children = (
-				AF1000000000000000000008 /* LexwareTasksWidgetBundle.swift */,
-				AF1000000000000000000009 /* LexwareTasksWidget.swift */,
-				AF100000000000000000000A /* Info.plist */,
-				AF100000000000000000000B /* LexwareTasksWidgetExtension.entitlements */,
+				AF1000000000000000000007 /* LexwareTasksWidgetBundle.swift */,
+				AF1000000000000000000008 /* LexwareTasksWidget.swift */,
+				AF1000000000000000000009 /* Info.plist */,
+				AF100000000000000000000A /* LexwareTasksWidgetExtension.entitlements */,
 			);
 			path = LexwareTasksWidget;
 			sourceTree = "<group>";
@@ -225,9 +221,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AF300000000000000000000D /* Assets.xcassets in Resources */,
-				AF300000000000000000000E /* InfoPlist.xcstrings in Resources */,
-				AF300000000000000000000F /* Localizable.xcstrings in Resources */,
+				AF300000000000000000000B /* Assets.xcassets in Resources */,
+				AF300000000000000000000C /* InfoPlist.xcstrings in Resources */,
+				AF300000000000000000000D /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -235,8 +231,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AF3000000000000000000010 /* Assets.xcassets in Resources */,
-				AF3000000000000000000011 /* Localizable.xcstrings in Resources */,
+				AF300000000000000000000E /* Assets.xcassets in Resources */,
+				AF300000000000000000000F /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -251,8 +247,7 @@
 				AF3000000000000000000002 /* ContentView.swift in Sources */,
 				AF3000000000000000000003 /* LexwareAPI.swift in Sources */,
 				AF3000000000000000000004 /* TasksModel.swift in Sources */,
-				AF3000000000000000000005 /* KeychainStore.swift in Sources */,
-				AF3000000000000000000006 /* TaskViews.swift in Sources */,
+				AF3000000000000000000005 /* TaskViews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -260,12 +255,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AF3000000000000000000007 /* LexwareTasksWidgetBundle.swift in Sources */,
-				AF3000000000000000000008 /* LexwareTasksWidget.swift in Sources */,
-				AF3000000000000000000009 /* LexwareAPI.swift in Sources */,
-				AF300000000000000000000A /* TasksModel.swift in Sources */,
-				AF300000000000000000000B /* KeychainStore.swift in Sources */,
-				AF300000000000000000000C /* TaskViews.swift in Sources */,
+				AF3000000000000000000006 /* LexwareTasksWidgetBundle.swift in Sources */,
+				AF3000000000000000000007 /* LexwareTasksWidget.swift in Sources */,
+				AF3000000000000000000008 /* LexwareAPI.swift in Sources */,
+				AF3000000000000000000009 /* TasksModel.swift in Sources */,
+				AF300000000000000000000A /* TaskViews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

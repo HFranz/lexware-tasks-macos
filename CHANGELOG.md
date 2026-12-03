@@ -18,8 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   every 30 minutes. The last successful state is shown with a warning when
   a refresh fails.
 - Clicking the widget opens the Lexware Office dashboard in the browser.
-- Companion app to store the API key in the keychain, test the connection
-  and preview the widget content.
+- API key as a parameter of the widget configuration ("Edit Widget"), so the
+  project builds and runs without an Apple Developer account. Several widgets
+  can show different Lexware accounts. The README explains how the key is
+  stored.
+- Companion app to test an API key (without storing it) and preview the
+  widget content.
 - Throttling to stay below the API rate limit of 2 requests per second,
   with exponential backoff on HTTP 429.
 - English and German localization.

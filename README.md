@@ -9,6 +9,7 @@
 A desktop and Notification Center widget for macOS that shows the **"Tasks" card of the [Lexware Office](https://www.lexware.de/) dashboard**: open items, overdue invoices, open quotations and vouchers to review, fetched through the Lexware Public API.
 
 Requires macOS 14 or later and a Lexware Office plan with access to the Public API. The layout was designed for macOS 27.
+No Apple Developer account is needed to build and run it.
 
 > This is an independent open source project. It is not affiliated with or endorsed by Lexware.
 > Lexware is a trademark of its respective owner.
@@ -17,15 +18,14 @@ Requires macOS 14 or later and a Lexware Office plan with access to the Public A
 
 ```
 LexwareTasks.xcodeproj
-LexwareTasks/                   Container app (API key settings, connection test, app icon)
+LexwareTasks/                   Container app (connection test, preview, app icon)
 Shared/                         Included in both targets
   LexwareAPI.swift              Client for the voucherlist endpoint, throttling, retries
   TasksModel.swift              Snapshot, loading, sections and lines
-  KeychainStore.swift           API key in the data protection keychain (shared access group)
   TaskViews.swift               SwiftUI views for the sections
   Localizable.xcstrings         UI strings in English (source language) and German
 LexwareTasksWidget/             WidgetKit extension
-  LexwareTasksWidget.swift      Timeline provider, widget, refresh intent, previews
+  LexwareTasksWidget.swift      Configuration intent (API key), timeline provider, widget, refresh intent, previews
 ```
 
 ## What is shown
@@ -61,39 +61,67 @@ The widget refreshes roughly every 30 minutes (macOS decides the exact time) or 
 Clicking the widget outside the button opens the Lexware Office dashboard in the browser.
 If a refresh fails (offline, API error), the widget keeps showing the last successful state with a warning symbol and its time.
 
-## App
-
-The app is needed so that macOS registers the widget. In it you enter the API key, test the connection and see a preview of the widget content.
-Closing the window quits the app; the widget keeps working on its own.
+## Setting up the API key
 
 You create the API key in Lexware Office in the Public API section of the add-ons/extensions.
+
+The key is entered in the widget itself:
+
+1. Right-click the widget → "Edit Widget".
+2. Paste the key into the "API Key" field and close the editor.
+
+Each widget has its own configuration, so you can place several widgets for different Lexware accounts side by side.
+Please read the notes on how the key is stored under [Privacy and security](#privacy-and-security).
+
+## App
+
+The app is needed so that macOS registers the widget. In it you can test an API key and see a preview of the widget content.
+The app does not store the key: it only lives in the window until you close it.
+Closing the window quits the app; the widget keeps working on its own.
 
 ## Languages
 
 English is the source language, German is translated (String Catalogs `Localizable.xcstrings` and `InfoPlist.xcstrings`).
 Amounts and times follow the system's region settings. Any other system language falls back to English.
 
-## Privacy
+## Privacy and security
 
-- The API key is stored in the macOS data protection keychain, in an access group shared only by the app and its widget extension.
+**How the API key is stored – please read this.**
+The API key is a parameter of the widget configuration. macOS stores it together with the widget's settings in your user account.
+It is **not** stored in the keychain and **not** encrypted by this project. It is also shown in plain text in the "Edit Widget" dialog.
+Anyone with access to your unlocked user account (or to an unencrypted backup of it) could read the key and use it to access your Lexware Office data through the API.
+
+Why it is done this way: sharing a keychain item between an app and its widget requires a keychain access group, and that requires a provisioning profile, i.e. an Apple Developer account.
+To keep the project buildable for everyone without an account, the key lives in the widget configuration instead.
+
+Recommendations:
+
+- Use FileVault and a screen lock, and keep your backups encrypted.
+- Use this widget only on a Mac that only you use.
+- Revoke the key in Lexware Office when you no longer use the widget, or if the Mac is lost.
+
+Everything else:
+
 - The app and the widget only connect to `api.lexware.io`. No data is sent anywhere else and nothing is collected.
-- The widget keeps the last successful result (counts and amounts, no names or voucher details) in the extension's `UserDefaults`, so it can show it while offline.
+- The widget only reads data (`GET` requests). It never creates or changes anything in Lexware Office.
+- The widget keeps the last successful result (counts and amounts, no names or voucher details) in the extension's `UserDefaults`, so it can show it while offline. It is stored under a hash of the API key, never the key itself.
+- The connection test in the app keeps the key in memory only.
 - Both run in the macOS App Sandbox with the outgoing network entitlement only.
 
 ## Building and installing
 
 1. Open `LexwareTasks.xcodeproj` in Xcode.
-2. Select your team for **both** targets under *Signing & Capabilities* (a free Personal Team is sufficient).
-   The keychain access group shared by app and widget requires a valid signature.
-3. Change the bundle identifiers to your own namespace, e.g. `com.example.LexwareTasks` and `com.example.LexwareTasks.Widget`. The widget's identifier must start with the app's identifier.
-   Adjust the keychain access group in both `.entitlements` files accordingly.
-4. Run the **LexwareTasks** scheme (⌘R) once, enter your API key and click **Test Connection**.
-5. Right-click the desktop → "Edit Widgets…" → search for "Lexware Tasks".
+2. Signing: no account is needed. Leave *Team* empty (*None*) for both targets under *Signing & Capabilities*; Xcode then signs with "Sign to Run Locally".
+   If you have an Apple Developer account, you can select your team instead.
+3. Optional: change the bundle identifiers to your own namespace, e.g. `com.example.LexwareTasks` and `com.example.LexwareTasks.Widget`. The widget's identifier must start with the app's identifier.
+4. Run the **LexwareTasks** scheme (⌘R) once. Optionally test your API key there.
+5. Right-click the desktop → "Edit Widgets…" → search for "Lexware Tasks" and add it.
+6. Right-click the widget → "Edit Widget" → enter the API key.
 
 For permanent use, create an archive via *Product → Archive* and export it:
 
 - with a paid Apple Developer account: *Distribute App → Direct Distribution* (signed with Developer ID and notarized),
-- with a free Personal Team: *Distribute App → Debugging*.
+- without an account or with a free Personal Team: *Distribute App → Debugging*, or copy the built app from *Product → Show Build Folder in Finder*.
 
 Then move the app to `/Applications` and launch it once.
 
@@ -113,8 +141,9 @@ Old copies (e.g. in `~/Library/Developer/Xcode/DerivedData`) can confuse macOS a
 
 ## Troubleshooting
 
-- **"Add your API key…" although a key is stored:** app and widget are signed with different teams, or the keychain access group differs between the two `.entitlements` files.
-- **"The API key is invalid…":** create a new key in Lexware Office and enter it again.
+- **"… requires a provisioning profile":** an entitlement that needs an account was added (e.g. keychain sharing or App Groups). The project itself only uses the App Sandbox and outgoing network access, which work without an account.
+- **"Right-click the widget…" although a key was entered:** the field may contain only spaces, or the widget was removed and added again (each new widget starts without a key).
+- **"The API key is invalid…":** create a new key in Lexware Office and enter it again in the widget.
 - **Logs:** Console app, filter `subsystem:io.github.hfranz.LexwareTasks` (enable debug messages). The logs contain HTTP status codes and item counts, never the API key.
 
 ## Changelog

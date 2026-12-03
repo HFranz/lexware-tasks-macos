@@ -20,8 +20,13 @@
 //  LexwareTasksWidget.swift
 //  Widget: the "Tasks" card of the Lexware Office dashboard, with refresh button.
 //
+//  The API key is a parameter of the widget configuration ("Edit Widget").
+//  This needs no keychain sharing or App Group, so the project builds and
+//  runs without an Apple Developer account ("Sign to Run Locally").
+//
 
 import AppIntents
+import CryptoKit
 import OSLog
 import SwiftUI
 import WidgetKit
@@ -31,6 +36,18 @@ let widgetLog = Logger(subsystem: "io.github.hfranz.LexwareTasks", category: "Wi
 
 /// Opened when the widget is clicked outside the refresh button.
 private let dashboardURL = URL(string: "https://app.lexware.de/dashboard/")!
+
+// MARK: - Configuration
+
+/// Shown when the user edits the widget. macOS stores the values together
+/// with the widget's configuration (not in the keychain).
+struct TasksConfigurationIntent: WidgetConfigurationIntent {
+    static var title: LocalizedStringResource = "Lexware Tasks"
+    static var description = IntentDescription("Open items, quotations and vouchers from Lexware Office.")
+
+    @Parameter(title: "API Key", description: "Your Lexware Office Public API key.")
+    var apiKey: String?
+}
 
 // MARK: - Refresh
 
@@ -49,18 +66,24 @@ struct RefreshTasksIntent: AppIntent {
 
 /// Kept in the extension's UserDefaults so the widget can show the last
 /// known state when the API cannot be reached (no App Group required).
+/// One entry per API key (stored under a hash, never the key itself), so
+/// several widgets for different Lexware accounts do not mix up their data.
 enum SnapshotCache {
-    private static let key = "lastSnapshot"
     private static var defaults: UserDefaults { .standard }
 
-    static func save(_ snapshot: TasksSnapshot) {
+    private static func key(for apiKey: String) -> String {
+        let digest = SHA256.hash(data: Data(apiKey.utf8))
+        return "lastSnapshot." + digest.prefix(8).map { String(format: "%02x", $0) }.joined()
+    }
+
+    static func save(_ snapshot: TasksSnapshot, apiKey: String) {
         if let data = try? JSONEncoder().encode(snapshot) {
-            defaults.set(data, forKey: key)
+            defaults.set(data, forKey: key(for: apiKey))
         }
     }
 
-    static func load() -> TasksSnapshot? {
-        guard let data = defaults.data(forKey: key) else { return nil }
+    static func load(apiKey: String) -> TasksSnapshot? {
+        guard let data = defaults.data(forKey: key(for: apiKey)) else { return nil }
         return try? JSONDecoder().decode(TasksSnapshot.self, from: data)
     }
 }
@@ -79,7 +102,7 @@ struct TasksEntry: TimelineEntry {
     let state: State
 }
 
-struct TasksProvider: TimelineProvider {
+struct TasksProvider: AppIntentTimelineProvider {
     /// macOS decides the exact time; this is the earliest next refresh.
     private static let refreshInterval: TimeInterval = 30 * 60
 
@@ -87,35 +110,31 @@ struct TasksProvider: TimelineProvider {
         TasksEntry(date: Date(), state: .loaded(.sample, warning: nil))
     }
 
-    func getSnapshot(in context: Context, completion: @escaping (TasksEntry) -> Void) {
-        if context.isPreview {
-            completion(placeholder(in: context))
-            return
-        }
-        Task { completion(await Self.loadEntry()) }
+    func snapshot(for configuration: TasksConfigurationIntent, in context: Context) async -> TasksEntry {
+        if context.isPreview { return placeholder(in: context) }
+        return await Self.loadEntry(apiKey: configuration.apiKey)
     }
 
-    func getTimeline(in context: Context, completion: @escaping (Timeline<TasksEntry>) -> Void) {
-        Task {
-            let entry = await Self.loadEntry()
-            let next = Date().addingTimeInterval(Self.refreshInterval)
-            completion(Timeline(entries: [entry], policy: .after(next)))
-        }
+    func timeline(for configuration: TasksConfigurationIntent, in context: Context) async -> Timeline<TasksEntry> {
+        let entry = await Self.loadEntry(apiKey: configuration.apiKey)
+        let next = Date().addingTimeInterval(Self.refreshInterval)
+        return Timeline(entries: [entry], policy: .after(next))
     }
 
-    static func loadEntry() async -> TasksEntry {
-        guard let apiKey = KeychainStore.read() else {
-            widgetLog.notice("No API key in keychain")
+    static func loadEntry(apiKey rawKey: String?) async -> TasksEntry {
+        let apiKey = rawKey?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard !apiKey.isEmpty else {
+            widgetLog.notice("No API key configured")
             return TasksEntry(date: Date(), state: .missingKey)
         }
         do {
             let snapshot = try await TasksLoader.load(apiKey: apiKey)
-            SnapshotCache.save(snapshot)
+            SnapshotCache.save(snapshot, apiKey: apiKey)
             widgetLog.debug("Snapshot loaded")
             return TasksEntry(date: Date(), state: .loaded(snapshot, warning: nil))
         } catch {
             widgetLog.error("Loading failed: \(error.localizedDescription, privacy: .public)")
-            if let cached = SnapshotCache.load() {
+            if let cached = SnapshotCache.load(apiKey: apiKey) {
                 return TasksEntry(date: Date(), state: .loaded(cached, warning: error.localizedDescription))
             }
             return TasksEntry(date: Date(), state: .failed(error.localizedDescription))
@@ -129,7 +148,7 @@ struct LexwareTasksWidget: Widget {
     static let kind = "LexwareTasksWidget"
 
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: Self.kind, provider: TasksProvider()) { entry in
+        AppIntentConfiguration(kind: Self.kind, intent: TasksConfigurationIntent.self, provider: TasksProvider()) { entry in
             LexwareTasksWidgetView(entry: entry)
         }
         .configurationDisplayName("Lexware Tasks")
@@ -160,7 +179,7 @@ struct LexwareTasksWidgetView: View {
     private var content: some View {
         switch entry.state {
         case .missingKey:
-            Message(symbol: "key", text: String(localized: "Add your API key in the Lexware Tasks app."))
+            Message(symbol: "key", text: String(localized: "Right-click the widget, choose “Edit Widget” and enter your API key."))
         case .failed(let message):
             Message(symbol: "exclamationmark.triangle", text: message)
         case .loaded(let snapshot, let warning):
